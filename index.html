@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Brishank Singh" />
+    <meta name="description" content="Bloody_Hover" />
+    <meta name="theme-color" content="black" />
+    <meta property="og:title" content="Blood-Blood" />
+    <meta
+      property="og:image"
+      content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0j8Xe5_bmcd_ksJ7LEQozBoP3RMij2mCcGg&s"
+    />
+    <link rel="icon" type="image/png" href="bslogo.png" />
+    <title>Asmit Singh</title>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script>
+      const canvas = document.querySelector("canvas");
+      canvas.height = window.innerHeight;
+      canvas.width = window.innerWidth;
+      const c = canvas.getContext("2d");
+      //
+      //
+      var mouse = {
+        x: undefined,
+        y: undefined,
+      };
+      var colorArray = ["#000004", "#1D402D", "#268B7E", "#A85527", "#E4A030"];
+      window.addEventListener("mousemove", function (event) {
+        mouse.x = event.x;
+        mouse.y = event.y;
+        // console.log(mouse);
+      });
+      window.addEventListener("mouseout", function () {
+        mouse.x = undefined;
+        mouse.y = undefined;
+      });
+      window.addEventListener("resize", function () {
+        canvas.height = window.innerHeight;
+        canvas.width = window.innerWidth;
+        randomm();
+      });
+      //
+      //
+      function Circle(x, y, vx, vy, r) {
+        this.x = x;
+        this.y = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.r = r;
+        this.minimum = r;
+        this.color = colorArray[Math.floor(Math.random() * colorArray.length)];
+        this.draw = function () {
+          c.beginPath();
+          c.arc(this.x, this.y, this.r, 0, Math.PI * 2, false);
+          // c.strokeStyle = "red";
+          c.fill();
+          c.lineWidth = 2;
+          c.fillStyle = this.color;
+          // c.stroke();
+        };
+        this.update = function () {
+          if (this.x + this.r > innerWidth || this.x - this.r < 0) {
+            this.vx = -this.vx;
+          }
+          if (this.y + this.r > innerHeight || this.y - this.r < 0) {
+            this.vy = -this.vy;
+          }
+          this.x += this.vx;
+          this.y += this.vy;
+          //
+          //interactivity;
+          if (
+            mouse.x - this.x < 50 &&
+            mouse.x - this.x > -50 &&
+            mouse.y - this.y < 50 &&
+            mouse.y - this.y > -50
+          ) {
+            if (this.r < 40) {
+              this.r += 1;
+            }
+          } else if (this.r > this.minimum) {
+            this.r -= 1;
+          }
+          //
+          //
+          this.draw();
+        };
+      }
+
+      function replay() {
+        requestAnimationFrame(replay);
+        console.log("help");
+        c.clearRect(0, 0, innerWidth, innerHeight);
+        for (let i = 0; i < circlearr.length; i++) {
+          circlearr[i].update();
+        }
+      }
+      let circlearr = [];
+      function randomm() {
+        circlearr = [];
+        for (let i = 0; i <= 1200; i++) {
+          const r = Math.random() * 5 + 1;
+          const x = Math.random() * (innerWidth - r * 2) + r;
+          const y = Math.random() * (innerHeight - r * 2) + r;
+          const vx = (Math.random() - 0.5) * 1;
+          const vy = (Math.random() - 0.5) * 1;
+          circlearr.push(new Circle(x, y, vx, vy, r));
+        }
+      }
+      randomm();
+      replay();
+    </script>
+  </body>
+</html>
