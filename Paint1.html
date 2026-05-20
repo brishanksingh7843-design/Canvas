@@ -25,6 +25,7 @@
       .styles {
         position: absolute;
         color: white;
+        z-index: 2;
       }
       .style {
         display: inline-block;
@@ -90,6 +91,24 @@
           Clear
         </button>
       </div>
+      <div class="style">
+        <h3>Fade</h3>
+        <input
+          class="fad"
+          type="number"
+          value="0"
+          style="width: 90px; height: 20px; font-size: 14px"
+        />
+      </div>
+      <div class="style">
+        <h3>Reset</h3>
+        <button
+          style="width: 90%; height: 25px; font-size: 13px"
+          onclick="rrem()"
+        >
+          Start New
+        </button>
+      </div>
     </div>
     <canvas id="canva"></canvas>
     <script>
@@ -110,6 +129,12 @@
           }
         }
       }
+      const fade = document.querySelector(".fad");
+      window.addEventListener("input", (event) => {
+        console.log("enter");
+        document.getElementById("canva").style.cssText =
+          `filter:blur(${fade.value}px);`;
+      });
       function eraser() {
         c.clearRect(0, 0, innerWidth, innerHeight);
       }
@@ -143,8 +168,9 @@
       window.addEventListener("input", (event) => {
         // document.getElementById('canva').style.backgroundColor='red';
         document.getElementById("canva").style.cssText =
-          `background:${bg.value}; display:block;`;
+          `background:${bg.value}; display:block; filter:blur(${fade.value}px);`;
         localStorage.setItem("bg", JSON.stringify(bg.value));
+        localStorage.setItem("fade", JSON.stringify(fade.value));
         // document.getElementById('canva').setProperty('background','color');
         //
         // .style, .style.sccText, .setProperty(), .setAttribute(), .Object.assign()
@@ -186,6 +212,26 @@
       document.getElementById("canva").style.backgroundColor =
         JSON.parse(localStorage.getItem("bg")) || "#000000";
       bg.value = JSON.parse(localStorage.getItem("bg")) || "#000000";
+      fade.value = JSON.parse(localStorage.getItem("fade")) || 0;
+      document.getElementById("canva").style.cssText =
+        `filter:blur(${fade.value}px);`;
+      function rrem() {
+        localStorage.removeItem("line");
+        localStorage.removeItem("linec");
+        localStorage.removeItem("fade");
+        localStorage.removeItem("bg");
+        console.log("done");
+        document.querySelector(".col").value =
+          JSON.parse(localStorage.getItem("linec")) || "#ffffff";
+        document.querySelector(".size").value =
+          JSON.parse(localStorage.getItem("line")) || 1;
+        document.getElementById("canva").style.backgroundColor =
+          JSON.parse(localStorage.getItem("bg")) || "#000000";
+        bg.value = JSON.parse(localStorage.getItem("bg")) || "#000000";
+        fade.value = JSON.parse(localStorage.getItem("fade")) || 0;
+        document.getElementById("canva").style.cssText =
+          `filter:blur(${fade.value}px);`;
+      }
     </script>
   </body>
 </html>
