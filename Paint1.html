@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hello World</title>
+    <style>
+      canvas {
+        display: block;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        background: black;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        width: 100vw;
+      }
+      .size {
+        width: 30px;
+        height: 13px;
+        vertical-align: top;
+      }
+      .styles {
+        position: absolute;
+        color: white;
+      }
+      .style {
+        display: inline-block;
+        border: 1px solid white;
+        padding: 5px;
+        vertical-align: top;
+        width: 100px;
+        height: 55px;
+        background: indigo;
+        user-select: none;
+      }
+      .style h3 {
+        margin: 0px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="styles">
+      <div class="style">
+        <h3>Line Length</h3>
+        <button
+          style="
+            vertical-align: top;
+            margin: 0;
+            font-size: 13px;
+            padding: 0;
+            width: 20px;
+          "
+          onclick="
+            if (document.querySelector('.size').value > 1) {
+              document.querySelector('.size').value -= 1;
+            }
+          "
+        >
+          -
+        </button>
+        <input class="size" value="1" type="number" step="1" />
+        <button
+          style="margin: 0; padding: 0; font-size: 13px; width: 20px"
+          onclick="
+            document.querySelector('.size').value =
+              JSON.parse(document.querySelector('.size').value) + 1
+          "
+        >
+          +
+        </button>
+      </div>
+      <div class="style">
+        <h3>Line Color</h3>
+        <input class="col" type="color" value="#ffffff" />
+      </div>
+      <div class="style">
+        <h3>B.G. - color</h3>
+        <input class="back" type="color" value="#000000" />
+      </div>
+      <div class="style">
+        <h3>Erase</h3>
+        <button
+          style="width: 90%; height: 25px; font-size: 13px"
+          onclick="eraser()"
+        >
+          Clear
+        </button>
+      </div>
+    </div>
+    <canvas id="canva"></canvas>
+    <script>
+      const canvas = document.querySelector("canvas");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const c = canvas.getContext("2d");
+      let x = [100, 200, 300, 400, 500];
+      let y = [100, 100, 100, 100, 100];
+      function move() {
+        c.clearRect(0, 0, innerWidth, innerHeight);
+        for (let i = 0; i < 5; i++) {
+          c.fillRect(x[i], y[i], 100, 100);
+          if (i !== 4) {
+            x[i] = x[i + 1];
+          } else {
+            x[i] += 100;
+          }
+        }
+      }
+      function eraser() {
+        c.clearRect(0, 0, innerWidth, innerHeight);
+      }
+      // setInterval(move, 1000);
+      let right = false;
+      window.addEventListener("mousedown", (event) => {
+        if (event.button == 0) {
+          // console.log("ok");
+          right = true;
+          clickk();
+        }
+      });
+      window.addEventListener("mouseup", (event) => {
+        if (event.button == 0) {
+          right = false;
+        }
+      });
+      let mouse = { x: undefined, y: undefined };
+      window.addEventListener("mousemove", (event) => {
+        mouse.x = event.x;
+        mouse.y = event.y;
+        // console.log(mouse);
+        hover();
+        // console.log("hover is called");
+      });
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+      const bg = document.querySelector(".back");
+      window.addEventListener("input", (event) => {
+        // document.getElementById('canva').style.backgroundColor='red';
+        document.getElementById("canva").style.cssText =
+          `background:${bg.value}; display:block;`;
+        localStorage.setItem("bg", JSON.stringify(bg.value));
+        // document.getElementById('canva').setProperty('background','color');
+        //
+        // .style, .style.sccText, .setProperty(), .setAttribute(), .Object.assign()
+        /**/
+      });
+      // console.log(x);
+      // console.log(y);
+
+      function clickk() {
+        // console.log("inside clickk");
+        c.beginPath();
+        c.moveTo(mouse.x, mouse.y);
+      }
+      function hover() {
+        // console.log("entered in hover");
+        // console.log("core hover");
+        if (right) {
+          c.lineTo(mouse.x, mouse.y);
+          c.lineWidth = document.querySelector(".size").value;
+          c.strokeStyle = document.querySelector(".col").value;
+          localStorage.setItem(
+            "line",
+            JSON.stringify(document.querySelector(".size").value),
+          );
+          localStorage.setItem(
+            "linec",
+            JSON.stringify(document.querySelector(".col").value),
+          );
+          c.stroke();
+        }
+      }
+      console.log(localStorage.getItem("line"));
+      console.log(localStorage.getItem("linec"));
+      console.log(localStorage.getItem("bg"));
+      document.querySelector(".col").value =
+        JSON.parse(localStorage.getItem("linec")) || "#ffffff";
+      document.querySelector(".size").value =
+        JSON.parse(localStorage.getItem("line")) || 1;
+      document.getElementById("canva").style.backgroundColor =
+        JSON.parse(localStorage.getItem("bg")) || "#000000";
+      bg.value = JSON.parse(localStorage.getItem("bg")) || "#000000";
+    </script>
+  </body>
+</html>
