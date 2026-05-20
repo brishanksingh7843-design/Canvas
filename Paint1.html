@@ -214,7 +214,7 @@
       bg.value = JSON.parse(localStorage.getItem("bg")) || "#000000";
       fade.value = JSON.parse(localStorage.getItem("fade")) || 0;
       document.getElementById("canva").style.cssText =
-        `filter:blur(${fade.value}px);`;
+        `filter:blur(${fade.value}px); background:${bg.value};`;
       function rrem() {
         localStorage.removeItem("line");
         localStorage.removeItem("linec");
